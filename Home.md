@@ -8,6 +8,6 @@ Pre-reqisite: Your personal e-mail id
 
 #### Getting started
 
-1. [[Setup your your development environment]]
+1. [[Setup your development environment]]
 2. [[Explore GIT & GitHub]]
 3. [[Explore Balsamiq]]
