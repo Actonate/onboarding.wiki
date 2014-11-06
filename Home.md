@@ -1,0 +1,13 @@
+### Welcome to the onboarding wiki!
+
+Pre-reqisite: Your personal e-mail id
+
+1. Ask your buddy to create your@actonate.com Google Apps account. Your account credentials will be mailed to your personal email id shared previously.
+2. Ensure you have a system in place on the day you join Actonate team.
+3. Login to your Actonate account. Here you will find the relevant details and links to start with.
+
+#### Getting started
+
+1. [[Setup your your development environment]]
+2. [[Explore GIT & GitHub]]
+3. [[Explore Balsamiq]]
