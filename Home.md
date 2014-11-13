@@ -11,3 +11,5 @@ Pre-reqisite: Your personal e-mail id
 1. [[Setup your development environment]]
 2. [[Explore GIT & GitHub]]
 3. [[Explore Balsamiq]]
+4. JavaScript Refresher
+5. [YUIDoc](http://yui.github.io/yuidoc/)
