@@ -1,4 +1,4 @@
-##### Open a terminal and use the following commands for setting up your development environment on UBANTU:
+##### Open a terminal and use the following commands for setting up your development environment on UBUNTU:
 
 #### 1. Install GIT
 ```
