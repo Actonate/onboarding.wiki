@@ -34,8 +34,17 @@ sudo ln -s /usr/share/gconf/schemas/guake.schemas
 sudo apt-get install flashplugin-installer 
 ```
 
+#### 5. Install Nodejs
+```
+curl -sL https://deb.nodesource.com/setup | sudo bash -  
+sudo apt-get install -y nodejs  
+sudo apt-get install -y build-essential
+
+```
+
 ###### References
 * [GIT](https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-14-04)
 * [Atom](http://itsfoss.com/install-atom-text-editor-ubuntu-1404-linux-mint-17/) 
 * [Gauke](http://www.binarytides.com/install-guake-xubuntu-14-04/)
 * [Flash Player](http://askubuntu.com/questions/341428/how-to-install-flash-player-on-ubuntu)
+* [Nodejs](https://github.com/joyent/node/wiki/installing-node.js-via-package-manager)
