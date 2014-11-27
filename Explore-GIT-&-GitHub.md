@@ -43,6 +43,17 @@ Refer [link1](https://www.atlassian.com/git/tutorials/syncing/git-push), [link2]
 
 Some more useful commands:
 ```
+**In mearge issues**
+git pull
+if there is a merge request
+then git add --all 
+commit local changes 
+git merge FETCH_HEAD
+do merge commit
+git push
+```
+
+```
 git log: to view all the previous commits
 git reset: restores until previous commit
 git checkout [commit id]: restores until the commit specified, this is generally not used/recommended
