@@ -22,7 +22,7 @@ JavaScript is a prototype-based language which contains no **class** statement, 
 
 ``` var Person = function () {};```
 
-**The Constructor** is used to set the object's properties or to call methods to prepare the object for use. n JavaScript the function serves as the constructor of the object, therefore there is no need to explicitly define a constructor method. Every action declared in the class gets executed at the time of instantiation.
+**The Constructor** is used to set the object's properties or to call methods to prepare the object for use. In JavaScript the function serves as the constructor of the object, therefore there is no need to explicitly define a constructor method. Every action declared in the class gets executed at the time of instantiation.
 
 **Properties** are set in the constructor (function) of the class so that they are created on each instance. Working with properties from within the class is done using the keyword *this*, which refers to the current object. Accessing a property outside of the class is done with the syntax: *InstanceName.Property*.
 
