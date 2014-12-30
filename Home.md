@@ -12,5 +12,6 @@ Pre-reqisite: Your personal e-mail id
 2. [[Explore GIT & GitHub]]
 3. [[Explore Balsamiq]]
 4. [[JavaScript Refresher]]
-5. [YUIDoc](http://yui.github.io/yuidoc/)
-6. [jasmine-standalone-2.0.3.zip](https://github.com/pivotal/jasmine/blob/master/dist/jasmine-standalone-2.0.3.zip) / [Matchers](https://github.com/JamieMason/Jasmine-Matchers)
+5. [[JavaScript QnA]]
+6. [YUIDoc](http://yui.github.io/yuidoc/)
+7. [jasmine-standalone-2.0.3.zip](https://github.com/pivotal/jasmine/blob/master/dist/jasmine-standalone-2.0.3.zip) / [Matchers](https://github.com/JamieMason/Jasmine-Matchers)
