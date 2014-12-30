@@ -14,6 +14,9 @@ Most basic JavaScrip datatypes are:
  * Number
  * String
 
+It also supports **Object** and **Array** datatypes.
+JavaScript is a loosely typed language, which means you do not declare the data types of variables explicitly. 
+
 See [JS data types and data structures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures)
 
 See also [JS: Standard built-in objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects)
