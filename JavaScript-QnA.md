@@ -148,10 +148,10 @@ function
 6. What will be the output of the following code snippets:
 ```
 (function f(f) {  
-&nbsp;&nbsp;return typeof f();  
+ return typeof f();  
 })(function () {  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 1;  
-&nbsp;&nbsp;&nbsp;});
+   return 1;  
+  });
 ```  
 A. "number"  
 B. "undefined"  
@@ -165,10 +165,10 @@ D. Error
 7. What will be the output of the following code snippets:
 ```
 var f = (function f() {  
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return "1";  
-  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }, function g() {  
-    &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; return 2;  
-    &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; })();  
+          return "1";  
+        }, function g() {  
+             return 2;  
+            })();  
 typeof f;  
 ```  
 A. "string"  
@@ -198,7 +198,7 @@ D. NaN
 **Reason:** This is exactly like:
 var x = 1;  
 if (g=function f(){}) {  
-  &nbsp; x += typeof f;  
+   x += typeof f;  
 }  
 console.log(x);
 
@@ -265,9 +265,9 @@ B. false
 15. What will be logged?  
 ```
 for(var i = 0; i < 10; i++) {
-&nbsp; setTimeout(function() {  
-  &nbsp; &nbsp; console.log(i);  
-  &nbsp; }, 10);  
+ setTimeout(function() {  
+    console.log(i);  
+   }, 10);  
 }
 ```  
 
@@ -289,44 +289,44 @@ console.log(str.replace("hello","hi"));
 17. What will be logged?  
 ```
 var a = {  
-&nbsp; speed: 160,  
-&nbsp; name: "Hyundai",  
-&nbsp; start: function(){  
-  &nbsp; &nbsp; return this.speed;
-  &nbsp; }  
+ speed: 160,  
+ name: "Hyundai",  
+ start: function(){  
+    return this.speed;
+   }  
 }  
 console.log(JSON.stringify(a));  
 console.log(a.start());
 ```
 **Answer:** {"speed":160,"name":"Hyundai"}  
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; 160
+       160
 
 ***
 
 18. What will be logged?
 ```
 var b = function(){  
-  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; var self = this;  
-  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; this.speed = 160;  
+         var self = this;  
+         this.speed = 160;  
 
-  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; this.start = function(){  
-    &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; start2();  
-    &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; return this.speed;  
-    &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; };
+         this.start = function(){  
+           start2();  
+           return this.speed;  
+          };
 
   var start2 = function(){  
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; console.log("hello world!");  
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; return "test";  
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; };
+          console.log("hello world!");  
+          return "test";  
+         };
 
   return this;  
   }();
-&nbsp; at is called by
+ at is called by
   console.log(b.start());  
 ```  
 
 **Answer:** hello world!  
-&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;160  
+       160  
 Note: This illustrates the use of anonymous/unnamed class defination. start2 is a private of and hence cannot be accessed outside the class definition.
 
 "this" keyword exposes public members of a class. It is context specific, i.e. it cannot be assigned a value and that it changes as per the context. Best practice is to store the main parent contet in some variable like 'self'.
