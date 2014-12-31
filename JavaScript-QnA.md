@@ -39,41 +39,41 @@ If you add a number and a Boolean, the Boolean is coerced to a number.
 
 **4. What will be the output of the following code snippets:**
 ```
-**var x = {}; //x is now an object**  
-**console.log(typeof x);**  
-**console.log(x instanceof Object);**  
-**console.log('\n');**
+var x = {}; //x is now an object  
+console.log(typeof x);  
+console.log(x instanceof Object);  
+console.log('\n');
 
-**var x = []; //x is now an array**  
-**console.log(typeof x);**  
-**console.log(x instanceof Array);**  
-**console.log(x instanceof Object);**  
-**console.log('\n');**
+var x = []; //x is now an array**  
+console.log(typeof x);**  
+console.log(x instanceof Array);  
+console.log(x instanceof Object);  
+console.log('\n');
 
-**var x = "2014-12-30 11:02:35 IST"; //x is now an string**  
-**console.log(typeof x);**  
-**console.log(x instanceof Object);**  
-**console.log(x instanceof String);**  
-**console.log(x instanceof Date);**  
-**console.log('\n');**
+var x = "2014-12-30 11:02:35 IST"; //x is now an string**  
+console.log(typeof x);  
+console.log(x instanceof Object);  
+console.log(x instanceof String);  
+console.log(x instanceof Date);  
+console.log('\n');
 
-**var x = new String();**  
-**x = "2014-12-30 11:02:35 IST"; //x is now an string**  
-**console.log(typeof x);**  
-**console.log(x instanceof Object);**  
-**console.log(x instanceof String);**  
-**console.log(x instanceof Date);**  
-**console.log('\n');**
+var x = new String();  
+x = "2014-12-30 11:02:35 IST"; //x is now an string  
+console.log(typeof x);  
+console.log(x instanceof Object);  
+console.log(x instanceof String);  
+console.log(x instanceof Date);  
+console.log('\n');
 
-**var x = false;**  
-**console.log(typeof x);**  
-**console.log(x instanceof Object);**  
-**console.log(x instanceof Boolean);**  
-**console.log('\n');**
+var x = false;  
+console.log(typeof x);  
+console.log(x instanceof Object);  
+console.log(x instanceof Boolean);  
+console.log('\n');
 
-**var x = new Boolean();**  
-**x = true; //x is now an string**  
-**console.log(typeof x);**  
+var x = new Boolean();  
+x = true; //x is now an string  
+console.log(typeof x);  
 **console.log(x instanceof Object);**  
 **console.log(x instanceof Boolean);**  
 **console.log(x instanceof String);**  
