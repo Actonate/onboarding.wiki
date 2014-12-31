@@ -7,7 +7,6 @@ console.log(muchTooOld);
 **Answer:** 0  
 **Reason:** The null value behaves like the number 0, while undefined behaves like the special value NaN (Not a Number). If you compare a null value and an undefined value, they are equal. When you want to declare a variable and initialize it, but do not want to give it any particular value, assign it the value null.
 
-
 ***
 
 2. What will be the output of the following code:
@@ -126,6 +125,49 @@ function
 true  
 true
 
+**NOTE:**  
+In javascript, we can create an object using object literal:  
+var obj = {};
+
+We can also create an object using constructor function:  
+var obj = new Object();
+
+We should favor literal notation over constructor function because:  
+1. literal notation is obviously shorter to type.  
+2. It emphasizes that javascript objects are simply mutable hashes and not something that needs to be baked from a “recipe” (from a class).  
+3. The Object() constructor accepts a parameter and, depending on the value passed, it may decide to delegate the object creation to another built-in constructor and return a different object than you expect.  
+
+Let's have a look at Array literal. To declare an array, we can simply do:  
+var a = []  
+or  
+var a = new Array();  
+
+There is one obvious reason we should definitely avoid using Array constructor. Let's check through it in details. Say we create arrays with elements 1,2,3  
+//using literal  
+var a = [1,2,3];  
+//using constructor  
+var b = new Array(1,2,3);  
+
+//so far so good  
+for(var i=0; i<3; i++){  
+    console.log(a[i],b[i]);  
+}  
+
+Everything looks fine. Now, we simply want to create an array with element 1;  
+//using literal  
+var a = [1];  
+
+//using constructor  
+var b = new Array(1);  
+
+//now see the funny part  
+console.log(a[0]) //no problem, we get 1  
+console.log(b[0])//big problem! we get 'undefined'!!!  
+
+How come this happen? It turns out that when we pass a single number to the Array() constructor, it doesn’t become the value of the first array element. It sets the length of the array instead! So, new Array(1) creates an array with length of 1, but no actual elements! How awful it is!
+
+What if we do var b = new Array(3.14)? Well, you will simply get "RangeError: invalid array length"  
+
 ***
 
 5. What will be the output of the following code snippets:  
@@ -133,9 +175,9 @@ true
 var f = function g() {  
   return 23;  
 };  
-console.log(typeof g()+'\n');  
-console.log(typeof g+'\n');  
-console.log(typeof f+'\n');
+console.log(typeof g());  
+console.log(typeof g);  
+console.log(typeof f);
 ```  
 **Answer:**  
 Error  
@@ -314,24 +356,23 @@ var b = function(){
            return this.speed;  
           };
 
-  var start2 = function(){  
+         var start2 = function(){  
           console.log("hello world!");  
           return "test";  
          };
 
-  return this;  
-  }();
- at is called by
-  console.log(b.start());  
+         return this;  
+       }();  
+console.log(b.start());  
 ```  
 
 **Answer:** hello world!  
-       160  
-Note: This illustrates the use of anonymous/unnamed class defination. start2 is a private of and hence cannot be accessed outside the class definition.
+            160  
+**NOTE:** This illustrates the use of anonymous class definition. start2 is a private of this anonymous class and hence cannot be accessed outside the class definition.
 
-"this" keyword exposes public members of a class. It is context specific, i.e. it cannot be assigned a value and that it changes as per the context. Best practice is to store the main parent contet in some variable like 'self'.
+"this" keyword exposes public members of a class. It is context specific, i.e. it cannot be assigned a value and that it changes as per the context. Best practice is to store the main parent context in some variable like 'self'.
 
-Public functions retains the context, i.e. this.start() will not change the context for this, whereas var start2 = function(){..} will create a new contet.
+Public functions retains the context, i.e. this.start() will not change the context for this, whereas var start2 = function(){..} will create a new context.
 
 ***
 
@@ -366,10 +407,39 @@ start
 [Function]
 undefined
 
+**NOTE:**
+There are two ways to access an object's property:  
+1. Using dot(.) notation. Example: obj.property  
+2. Bracket([]) notation. Example: obj[property]  
+
+Generally speaking, they do the same job.
+Nevertheless, the bracket notation has an added advantage.
+
+Bracket notation can use variables, so it is useful in two instances where dot notation will not work:  
+1) When the property names are dynamically determined (when the exact names are not known until runtime).  
+2) When using a for..in loop to go through all the properties of an object.
+
+***
+
+20. What will be logged?
+```
+var add = function(a, b){  
+	if(a !== undefined && b !== undefined){  
+		this.sum = a+b;  
+	}  
+
+	return this;  
+}
+
+var instanceOfAdd = add(10, 15);  
+var instanceOfAdd2 = add(15, 20);
+```
+
 ***
 
 Sources:
 
 (MSDN)[http://msdn.microsoft.com/en-us/library/ie/67defydd(v=vs.94).aspx]  
 (Blog)[http://hengrui-li.blogspot.in/search/label/javascript]
-(JS)[http://www.thatjsdude.com/interview/js2.html#this]
+(JS)[http://www.thatjsdude.com/interview/js2.html#this]  
+(MDN)[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_Objects]  
