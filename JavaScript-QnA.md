@@ -519,6 +519,14 @@ adder.incrementSum();
 **Answer:** There would be an error with message: Object has no method 'test'  
 This is because prototype functions cannot access private members of the class. If it was allowed, it would break the original class in all possible ways!
 
+
+Pending:  
+* Scope isolation
+* Contet of 'this' changes if you instanciate a new object or if you call a function owned by another object
+* Callback - Global context
+* activation records - memory leak - blocking code
+* closure
+
 ***
 
 Sources:
