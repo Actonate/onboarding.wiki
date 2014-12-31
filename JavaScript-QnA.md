@@ -126,6 +126,8 @@ true
 true
 
 **NOTE:**  
+In JavaScript everything is an object except for the primitive data types (boolean, number and string), and undefined. On the other hand null is actually an object reference even though you may believe at first otherwise. This is the reason typeof null returns "object".
+
 In javascript, we can create an object using object literal:  
 var obj = {};
 
@@ -435,6 +437,88 @@ var instanceOfAdd = add(10, 15);
 var instanceOfAdd2 = add(15, 20);
 ```
 
+**Answer:**  
+35  
+35
+
+**NOTE:** This is because of the anonymous object. Every time this anonymous function is invoked, it overwrites the previous instance. Solution to this will be a named functions as follows:
+```
+function adder(a, b){  
+	if(a !== undefined && b !== undefined){  
+		this.sum = a+b;	 
+	}  
+
+	return this;  
+}
+
+var instanceOfAdd = new adder(10, 15);  
+var instanceOfAdd2 = new adder(15, 20);  
+
+//instanceOfAdd.sum = 50;  
+console.log(instanceOfAdd.sum);  
+console.log(instanceOfAdd2.sum);
+```
+Notice the comment, sum being a public variable can be manipulated wrongly. Hence avoid exposing critical variables.
+
+Above solution is same as:
+```
+var add = function(a, b){  
+	if(a !== undefined && b !== undefined){  
+		this.sum = a+b;	 
+	}  
+}
+
+var instanceOfAdd = new add(10, 15);  
+var instanceOfAdd2 = new add(15, 20);  
+
+console.log(instanceOfAdd.sum);  
+console.log(instanceOfAdd2.sum);  
+```
+
+21. How does classes differ from functions in JS?  
+**Answer:** It's important to note that there are no classes in JavaScript. Functions can be used to somewhat simulate classes. Only difference from an implementation point of view is, classes do not return anything, unless they are anonymous(which make it an internal member function and not a class).
+
+Classes are really used for encapsulating logical functions and properties into one type / entity and you can 'new' it up using constructor syntax. So if you define a 'Customer' class, you can instantiate it multiple times and each instance / object can have different values. They can even share the values if you define class level value using prototype.
+
+Since JS doesn't support class construct at the moment, functions can really act as individual method as well as container for other functions or types.
+
+
+22. What will be the output of the following program:
+```
+var add = function(a, b){  
+	if(a !== undefined && b !== undefined){  
+		this.sum = a+b;	 
+	}
+
+	var test = function(){  
+		console.log("hello");  
+	}
+
+	this.incrementSum2 = function(){  
+		console.log(test());  
+	}  
+}
+
+
+add.prototype.test2 = function(){  
+	return "helloworld!";  
+}  
+add.prototype.incrementSum = function(){  
+	console.log(this.test());  
+	console.log(this.test2());  
+	console.log(this.sum);  
+};  
+
+var adder = new add(10, 15);  
+
+console.log(adder.sum);  
+
+adder.incrementSum();
+```
+
+**Answer:** There would be an error with message: Object has no method 'test'  
+This is because prototype functions cannot access private members of the class. If it was allowed, it would break the original class in all possible ways!
+
 ***
 
 Sources:
@@ -443,3 +527,4 @@ Sources:
 (Blog)[http://hengrui-li.blogspot.in/search/label/javascript]
 (JS)[http://www.thatjsdude.com/interview/js2.html#this]  
 (MDN)[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_Objects]  
+(Stack Overflow)[http://stackoverflow.com/questions/17525450/object-vs-class-vs-function]
