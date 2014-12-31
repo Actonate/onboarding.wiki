@@ -526,7 +526,7 @@ Pending:
 * Context of 'this' changes if you instantiate a new object or if you call a function owned by another object
 * Callback - Global context
 * activation records - memory leak - blocking code
-* closure
+* closures
 * JS - asynchronous yet single thread
 * 2 pass - read time & execution time
 
