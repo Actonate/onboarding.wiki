@@ -1,9 +1,9 @@
 **1. What will be the output of the following code:**
-
-**var bestAge = null;**  
-**var muchTooOld = 3 * bestAge;**  
-**console.log(muchTooOld);**
-
+```
+var bestAge = null;  
+var muchTooOld = 3 * bestAge;  
+console.log(muchTooOld);
+```
 **Answer:** 0  
 **Reason:** The null value behaves like the number 0, while undefined behaves like the special value NaN (Not a Number). If you compare a null value and an undefined value, they are equal. When you want to declare a variable and initialize it, but do not want to give it any particular value, assign it the value null.
 
@@ -11,23 +11,23 @@
 ***
 
 **2. What will be the output of the following code:**
-
-**var currentCount;**  
-**var finalCount = 1 * currentCount;**  
-**console.log(finalCount);**
-
+```
+var currentCount;  
+var finalCount = 1 * currentCount;  
+console.log(finalCount);
+```
 **Answer:** NaN  
 **Reason:** If you declare a variable without assigning a value to it, it has the value undefined. finalCount has the value NaN because currentCount is undefined.
 
 ***
 
 **3. What will be the output of the following code:**
-
-**var x = 2000;**  
-**var y = "Hello";**  
-**x = x + y;**  
-**console.log(x);**
-
+```
+var x = 2000;  
+var y = "Hello";  
+x = x + y;  
+console.log(x);
+```
 **Answer:** 2000Hello  
 **Reason:** In JavaScript, you can perform operations on values of different types without causing an exception. The JavaScript interpreter implicitly converts, or coerces, one of the data types to that of the other, then performs the operation. The rules for coercion are the following:
 
@@ -38,7 +38,7 @@ If you add a number and a Boolean, the Boolean is coerced to a number.
 ***
 
 **4. What will be the output of the following code snippets:**
-
+```
 **var x = {}; //x is now an object**  
 **console.log(typeof x);**  
 **console.log(x instanceof Object);**  
@@ -90,7 +90,7 @@ If you add a number and a Boolean, the Boolean is coerced to a number.
 **console.log(x instanceof Object);**  
 **console.log(x instanceof Function);**  
 **console.log('\n');**
-
+```
 **Answer:**  
 object  
 true
