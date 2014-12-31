@@ -528,6 +528,7 @@ Pending:
 * activation records - memory leak - blocking code
 * closure
 * JS - asynchronous yet single thread
+* 2 pass - read time & execution time
 
 ***
 
