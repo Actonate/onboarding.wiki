@@ -521,11 +521,13 @@ This is because prototype functions cannot access private members of the class. 
 
 
 Pending:  
+* New scope only when a new function is encountered
 * Scope isolation
-* Contet of 'this' changes if you instanciate a new object or if you call a function owned by another object
+* Context of 'this' changes if you instantiate a new object or if you call a function owned by another object
 * Callback - Global context
 * activation records - memory leak - blocking code
 * closure
+* JS - asynchronous yet single thread
 
 ***
 
