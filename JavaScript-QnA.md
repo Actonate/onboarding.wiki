@@ -568,6 +568,7 @@ console.log(a);
 console.log(this.a);
 console.log(window.a);
 ```
+Note: a = 10 => this.a = 10! This is because for 'object.property', property need not be declared explicitly.
 
 27. 
 ```
@@ -606,13 +607,42 @@ console.log(adderObj.sum);
 console.log(this.a);
 ```
 
-Answer:  
+**Answer:**  
 11   
 undefined  
-Note: If the comments are included in the code, the result would be:  
+**Note:** If the comments are included in the code, the result would be:  
 11  
 hello  
+**Rule of thumb:** The context of 'this' changes if you instantiate a new object or if you call a function owned by another object. But in case of a callback, this is a 'global' context. Following example will illustrate context change for a callback function:
 
+```
+Inserter - Classroom - Example
+```
+
+29. What is a “closure” in JavaScript? Provide an example.
+
+Answer: A closure is an inner function that has access to the variables in the outer (enclosing) function’s scope chain. The closure has access to variables in three scopes; specifically: (1) variable in its own scope, (2) variables in the enclosing function’s scope, and (3) global variables.
+
+Here is a simple example:
+```
+function foo(x) {
+  var tmp = 3;
+
+  function bar(y) {
+    alert(x + y + (++tmp)); // will alert 16
+  }
+
+  bar(10);
+}
+
+foo(2);
+```
+(Doubt)[http://stackoverflow.com/questions/111102/how-do-javascript-closures-work]
+
+
+30. (Doubt-JavaScript closures vs. anonymous functions)[http://stackoverflow.com/questions/12930272/javascript-closures-vs-anonymous-functions]
+
+31. (Avoiding pitfalls with closures)[https://developers.google.com/speed/articles/optimizing-javascript]
 
 Pending:  
 * New scope only when a new function is encountered
@@ -634,3 +664,4 @@ Sources:
 (MDN)[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_Objects]  
 (Stack Overflow)[http://stackoverflow.com/questions/17525450/object-vs-class-vs-function]
 (All about JS Scope)[http://toddmotto.com/everything-you-wanted-to-know-about-javascript-scope/]
+(Closure)[http://javascriptissexy.com/understand-javascript-closures-with-ease/]
