@@ -517,16 +517,110 @@ adder.incrementSum();
 ```
 
 **Answer:** There would be an error with message: Object has no method 'test'  
-This is because prototype functions cannot access private members of the class. If it was allowed, it would break the original class in all possible ways!
+This is because prototype functions cannot access private members of the class. If it was allowed, it would break the original class in any possible ways!
+
+23. Does the below program depict correct scope creation? (True/False)
+```
+// Scope A: Global scope out here
+var myFunction = function () {
+  // Scope B: Local scope in here
+  var myOtherFunction = function () {
+    // Scope C: Local scope in here
+  };
+};
+```
+
+**Answer:** All scopes in JavaScript are created with Function Scope only, they aren't created by for or while loops or expression statements like if or switch. New functions = new scope - that's the rule.
+
+24. Differentiate scope and context in JS.
+
+**Answer:** Every function invocation has both a scope and a context associated with it. Fundamentally, scope is function-based while context is object-based.
+
+A **context** of a function is the value of this for that function -- i.e. the object the function is called as a method of.
+
+**Scope** on the other hand defines the way JavaScript resolves a variable at run time. There is only two scopes in JavaScript -- global and function scope.
+
+**Determine the output of the following programs:**
+
+25. 
+```
+var test = (function(){
+	var test = "hello world!";
+
+	var fragment = "hello";
+
+	var removeFragment = (function(){
+		test = test.replace(fragment, "ok");
+	}());
+
+	return test;
+}());
+
+console.log(test);
+```
+
+**Answer:** ok world!
+
+26.
+```
+a = "actonate";
+console.log(a);
+console.log(this.a);
+console.log(window.a);
+```
+
+27. 
+```
+var self = this;
+var add = (function(a,b){
+    this.a = "A";
+    self.a = "B";
+    return a+b;
+  })(15, 11);
+
+console.log(add);
+console.log(this.a);
+console.log(self.a);
+```
+
+**Answer:**  
+26  
+B  
+B
+
+
+28.
+```
+//var self = this;
+
+var adder = function(a, b){
+     //self.a = "hello!"; //This works
+     this.a = "hello!"; //Limited to only this object
+     this.sum = a + b;
+}
+
+
+var adderObj = new adder(10, 1);
+
+console.log(adderObj.sum);
+console.log(this.a);
+```
+
+Answer:  
+11   
+undefined  
+Note: If the comments are included in the code, the result would be:  
+11  
+hello  
 
 
 Pending:  
 * New scope only when a new function is encountered
 * Scope isolation
+* closures - how to avaoid them
 * Context of 'this' changes if you instantiate a new object or if you call a function owned by another object
 * Callback - Global context
 * activation records - memory leak - blocking code
-* closures - how to avaoid them
 * JS - asynchronous yet single thread
 * 2 pass - read time & execution time
 
@@ -539,3 +633,4 @@ Sources:
 (JS)[http://www.thatjsdude.com/interview/js2.html#this]  
 (MDN)[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_Objects]  
 (Stack Overflow)[http://stackoverflow.com/questions/17525450/object-vs-class-vs-function]
+(All about JS Scope)[http://toddmotto.com/everything-you-wanted-to-know-about-javascript-scope/]
