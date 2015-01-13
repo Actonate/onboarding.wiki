@@ -629,11 +629,11 @@ foo(2);
 
 
 #### Sources:  
-[MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+[MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)  
 [MSDN](http://msdn.microsoft.com/en-us/library/ie/67defydd(v=vs.94).aspx)  
-[Blog](http://hengrui-li.blogspot.in/search/label/javascript)
+[Blog](http://hengrui-li.blogspot.in/search/label/javascript)  
 [JS](http://www.thatjsdude.com/interview/js2.html#this)  
 [MDN objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_Objects)  
-[Stack Overflow](http://stackoverflow.com/questions/17525450/object-vs-class-vs-function)
-[All about JS Scope](http://toddmotto.com/everything-you-wanted-to-know-about-javascript-scope/)
+[Stack Overflow](http://stackoverflow.com/questions/17525450/object-vs-class-vs-function)  
+[All about JS Scope](http://toddmotto.com/everything-you-wanted-to-know-about-javascript-scope/)  
 [Closure](http://javascriptissexy.com/understand-javascript-closures-with-ease/)
