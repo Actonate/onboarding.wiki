@@ -1,4 +1,13 @@
-1. What will be the output of the following code:
+## Javascript Fundamentals
+
+#### Building blocks of JavaScript expressions
+
+>JavaScript recognizes the following five types of primitive values: Numbers, Boolean, String being the most basic and useful types. Other two are null and undefined.  
+Objects and functions are the other fundamental elements in the language. You can think of objects as named containers for values, and functions as procedures that your application can perform.
+
+**Quiz:**  
+
+1: What will be the output of the following code:
 ```
 var bestAge = null;  
 var muchTooOld = 3 * bestAge;  
@@ -7,9 +16,7 @@ console.log(muchTooOld);
 **Answer:** 0  
 **Reason:** The null value behaves like the number 0, while undefined behaves like the special value NaN (Not a Number). If you compare a null value and an undefined value, they are equal. When you want to declare a variable and initialize it, but do not want to give it any particular value, assign it the value null.
 
-***
-
-2. What will be the output of the following code:
+2: What will be the output of the following code:
 ```
 var currentCount;  
 var finalCount = 1 * currentCount;  
@@ -18,9 +25,7 @@ console.log(finalCount);
 **Answer:** NaN  
 **Reason:** If you declare a variable without assigning a value to it, it has the value undefined. finalCount has the value NaN because currentCount is undefined.
 
-***
-
-3. What will be the output of the following code:  
+3: What will be the output of the following code:  
 ```
 var x = 2000;  
 var y = "Hello";  
@@ -34,9 +39,84 @@ If you add a number and a string, the number is coerced to a string.
 If you add a Boolean and a string, the Boolean is coerced to a string.  
 If you add a number and a Boolean, the Boolean is coerced to a number.
 
-***
+>In JavaScript, almost "everything" is an object.  
+* Booleans can be objects (or primitive data treated as objects)
+* Numbers can be objects (or primitive data treated as objects)
+* Strings can be objects (or primitive data treated as objects)
+* Dates are always objects
+* Maths are always objects
+* Regular expressions are always objects
+* Arrays are always objects
+* Functions are always objects
+* Objects are objects 
 
-4. What will be the output of the following code snippets:
+4: What is 2+true?
+
+**Answer:** 3  
+**Reason:** The plus operator between a number and a boolean or two boolean will convert boolean to number. Hence, true converts to 1 and you get result of 2+1
+
+5: What is '6'+9?
+
+**Answer:** 3  
+**Reason:** 69. If one of the operands of the plus (+) operator is string it will convert other number or boolean to string and perform a concatenation. For the same reason, "2"+true will return "2true"
+
+6: What is the value of 4+3+2+"1"?
+
+**Answer:** 91  
+**Reason:** The addition starts from the left, 4+3 results 7 and 7+2 is 9. So far, the plus operator is performing addition as both the operands are number. After that 9 + "1" where one of the operands is string and plus operator will perform concatenation.
+
+7: What is the value of "1"+2+4?
+
+**Answer:** "124"  
+**Reason:** For this one "1" + 2 will produce "12" and "12"+4 will generates "124".
+
+#### Object-Oriented JavaScript
+
+>In JavaScript everything is an object except for the primitive data types (boolean, number and string), and undefined. On the other hand null is actually an object reference even though you may believe at first otherwise. This is the reason typeof null returns "object".
+
+>In javascript, we can create an object using object literal:  
+var obj = {};
+
+>We can also create an object using constructor function:  
+var obj = new Object();
+
+>We should favor **literal notation over constructor function** because:  
+1. literal notation is obviously shorter to type.  
+2. It emphasizes that javascript objects are simply mutable hashes and not something that needs to be baked from a “recipe” (from a class).  
+3. The Object() constructor accepts a parameter and, depending on the value passed, it may decide to delegate the object creation to another built-in constructor and return a different object than you expect.  
+
+>Let's have a look at Array literal. To declare an array, we can simply do:  
+var a = []  
+or  
+var a = new Array();  
+
+>There is one obvious reason we should definitely avoid using Array constructor. Let's check through it in details. Say we create arrays with elements 1,2,3  
+//using literal  
+var a = [1,2,3];  
+//using constructor  
+var b = new Array(1,2,3);  
+
+>//so far so good  
+for(var i=0; i<3; i++){  
+    console.log(a[i],b[i]);  
+}  
+
+>Everything looks fine. Now, we simply want to create an array with element 1;  
+//using literal  
+var a = [1];  
+
+>//using constructor  
+var b = new Array(1);  
+
+>//now see the funny part  
+console.log(a[0]) //no problem, we get 1  
+console.log(b[0])//big problem! we get 'undefined'!!!  
+
+>How come this happen? It turns out that when we pass a single number to the Array() constructor, it doesn’t become the value of the first array element. It sets the length of the array instead! So, new Array(1) creates an array with length of 1, but no actual elements! How awful it is!
+
+>What if we do var b = new Array(3.14)? Well, you will simply get "RangeError: invalid array length"
+
+8. What will be the output of the following code snippets:
 ```
 var x = {}; //x is now an object  
 console.log(typeof x);  
@@ -124,55 +204,8 @@ false
 function  
 true  
 true
-
-**NOTE:**  
-In JavaScript everything is an object except for the primitive data types (boolean, number and string), and undefined. On the other hand null is actually an object reference even though you may believe at first otherwise. This is the reason typeof null returns "object".
-
-In javascript, we can create an object using object literal:  
-var obj = {};
-
-We can also create an object using constructor function:  
-var obj = new Object();
-
-We should favor literal notation over constructor function because:  
-1. literal notation is obviously shorter to type.  
-2. It emphasizes that javascript objects are simply mutable hashes and not something that needs to be baked from a “recipe” (from a class).  
-3. The Object() constructor accepts a parameter and, depending on the value passed, it may decide to delegate the object creation to another built-in constructor and return a different object than you expect.  
-
-Let's have a look at Array literal. To declare an array, we can simply do:  
-var a = []  
-or  
-var a = new Array();  
-
-There is one obvious reason we should definitely avoid using Array constructor. Let's check through it in details. Say we create arrays with elements 1,2,3  
-//using literal  
-var a = [1,2,3];  
-//using constructor  
-var b = new Array(1,2,3);  
-
-//so far so good  
-for(var i=0; i<3; i++){  
-    console.log(a[i],b[i]);  
-}  
-
-Everything looks fine. Now, we simply want to create an array with element 1;  
-//using literal  
-var a = [1];  
-
-//using constructor  
-var b = new Array(1);  
-
-//now see the funny part  
-console.log(a[0]) //no problem, we get 1  
-console.log(b[0])//big problem! we get 'undefined'!!!  
-
-How come this happen? It turns out that when we pass a single number to the Array() constructor, it doesn’t become the value of the first array element. It sets the length of the array instead! So, new Array(1) creates an array with length of 1, but no actual elements! How awful it is!
-
-What if we do var b = new Array(3.14)? Well, you will simply get "RangeError: invalid array length"  
-
-***
-
-5. What will be the output of the following code snippets:  
+  
+9: What will be the output of the following code snippets:  
 ```
 var f = function g() {  
   return 23;  
@@ -187,9 +220,7 @@ undefined
 function  
 **Reason:** This is a named function expression. 'g' is the function name. The important part is this name can be used by the code inside the function(g()) to refer to the function itself, but the code outside the function cannot see it at all.
 
-***
-
-6. What will be the output of the following code snippets:
+10: What will be the output of the following code snippets:
 ```
 (function f(f) {  
  return typeof f();  
@@ -204,9 +235,7 @@ D. Error
 
 **Answer:** A
 
-***
-
-7. What will be the output of the following code snippets:
+11: What will be the output of the following code snippets:
 ```
 var f = (function f() {  
           return "1";  
@@ -223,9 +252,7 @@ D. "undefined"
 **Answer:** B  
 **Reason:** immediate function. f === 2.
 
-***
-
-8. What will be the output of the following code snippets:
+12: What will be the output of the following code snippets:
 ```
 var x = 1;  
 if (function f() {}) {  
@@ -246,9 +273,7 @@ if (g=function f(){}) {
 }  
 console.log(x);
 
-***
-
-9. What will be the output of the following code snippets:
+13: What will be the output of the following code snippets:
 ```
 var x = [typeof x, typeof y][1];
 typeof typeof x;
@@ -261,9 +286,7 @@ D. "object"
 **Answer:** B  
 **Reason:** Actually, you don't really have to figure out what x really is. No matter what it is, typeof x must be a string indicating what x type is. It is either 'undefined' ,'string', 'object' or 'number', typeof typeof x must be string then.
 
-***
-
-10. What will be the output of the following code snippets:
+14: What will be the output of the following code snippets:
 ```
 function f() {
   return f;
@@ -276,37 +299,7 @@ B. false
 **Answer:** B  
 **Reason:** Simply remember in javascript, everything is a singleton.
 
-***
-
-11. What is 2+true?
-
-**Answer:** 3  
-**Reason:** The plus operator between a number and a boolean or two boolean will convert boolean to number. Hence, true converts to 1 and you get result of 2+1
-
-***
-
-12. What is '6'+9?
-
-**Answer:** 3  
-**Reason:** 69. If one of the operands of the plus (+) operator is string it will convert other number or boolean to string and perform a concatenation. For the same reason, "2"+true will return "2true"
-
-***
-
-13. What is the value of 4+3+2+"1"?
-
-**Answer:** 91  
-**Reason:** The addition starts from the left, 4+3 results 7 and 7+2 is 9. So far, the plus operator is performing addition as both the operands are number. After that 9 + "1" where one of the operands is string and plus operator will perform concatenation.
-
-***
-
-14. What is the value of "1"+2+4?
-
-**Answer:** "124"  
-**Reason:** For this one "1" + 2 will produce "12" and "12"+4 will generates "124".
-
-***
-
-15. What will be logged?  
+15: What will be logged?  
 ```
 for(var i = 0; i < 10; i++) {
  setTimeout(function() {  
@@ -318,9 +311,7 @@ for(var i = 0; i < 10; i++) {
 **Answer:** The above will not output the numbers 0 through 9, but will simply print the number 10 ten times.  
 **Reason:** The console log is inside the anonymous function of setTimeout and setTimeout is executed when current call stack is over. So, the loop finishes and before setTimeout get the chance to execute. However, anonymous functions keep a reference to i by creating a closure. Since, the loop is already finished, the value i has been set to 10. When setTimeout use the value of i by reference, it gets the value of i as 10. Hence, you see 10 ten times.
 
-***
-
-16. What will be logged?  
+16: What will be logged?  
 ```
 var str = "hello hello world";  
 console.log(str.replace("hello","hi"));
@@ -328,9 +319,7 @@ console.log(str.replace("hello","hi"));
 **Answer:** hi hello world  
 **Reason:** By default, only the first occurance is replaced by replace(). solution is console.log(str.replace(/hello/g,"hi")); here 'g' stands for global. Similarly 'i' for ignore case and 'm' for match over multiple lines. Refer [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) for more info on Regular Epressions.
 
-***
-
-17. What will be logged?  
+17: What will be logged?  
 ```
 var a = {  
  speed: 160,  
@@ -345,9 +334,7 @@ console.log(a.start());
 **Answer:** {"speed":160,"name":"Hyundai"}  
        160
 
-***
-
-18. What will be logged?
+18: What will be logged?
 ```
 var b = function(){  
          var self = this;  
@@ -376,9 +363,7 @@ console.log(b.start());
 
 Public functions retains the context, i.e. this.start() will not change the context for this, whereas var start2 = function(){..} will create a new context.
 
-***
-
-19. What will be logged?
+19: What will be logged?
 ```
 var car = {  
   speed: 160,  
@@ -421,9 +406,7 @@ Bracket notation can use variables, so it is useful in two instances where dot n
 1) When the property names are dynamically determined (when the exact names are not known until runtime).  
 2) When using a for..in loop to go through all the properties of an object.
 
-***
-
-20. What will be logged?
+20: What will be logged?
 ```
 var add = function(a, b){  
 	if(a !== undefined && b !== undefined){  
@@ -475,7 +458,7 @@ console.log(instanceOfAdd.sum);
 console.log(instanceOfAdd2.sum);  
 ```
 
-21. How does classes differ from functions in JS?  
+21: How does classes differ from functions in JS?  
 **Answer:** It's important to note that there are no classes in JavaScript. Functions can be used to somewhat simulate classes. Only difference from an implementation point of view is, classes do not return anything, unless they are anonymous(which make it an internal member function and not a class).
 
 Classes are really used for encapsulating logical functions and properties into one type / entity and you can 'new' it up using constructor syntax. So if you define a 'Customer' class, you can instantiate it multiple times and each instance / object can have different values. They can even share the values if you define class level value using prototype.
@@ -483,7 +466,7 @@ Classes are really used for encapsulating logical functions and properties into 
 Since JS doesn't support class construct at the moment, functions can really act as individual method as well as container for other functions or types.
 
 
-22. What will be the output of the following program:
+22: What will be the output of the following program:
 ```
 var add = function(a, b){  
 	if(a !== undefined && b !== undefined){  
@@ -519,7 +502,7 @@ adder.incrementSum();
 **Answer:** There would be an error with message: Object has no method 'test'  
 This is because prototype functions cannot access private members of the class. If it was allowed, it would break the original class in any possible ways!
 
-23. Does the below program depict correct scope creation? (True/False)
+23: Does the below program depict correct scope creation? (True/False)
 ```
 // Scope A: Global scope out here
 var myFunction = function () {
@@ -532,7 +515,7 @@ var myFunction = function () {
 
 **Answer:** All scopes in JavaScript are created with Function Scope only, they aren't created by for or while loops or expression statements like if or switch. New functions = new scope - that's the rule.
 
-24. Differentiate scope and context in JS.
+24: Differentiate scope and context in JS.
 
 **Answer:** Every function invocation has both a scope and a context associated with it. Fundamentally, scope is function-based while context is object-based.
 
@@ -542,7 +525,7 @@ A **context** of a function is the value of this for that function -- i.e. the o
 
 **Determine the output of the following programs:**
 
-25. 
+25: 
 ```
 var test = (function(){
 	var test = "hello world!";
@@ -561,7 +544,7 @@ console.log(test);
 
 **Answer:** ok world!
 
-26.
+26:
 ```
 a = "actonate";
 console.log(a);
@@ -570,7 +553,7 @@ console.log(window.a);
 ```
 Note: a = 10 => this.a = 10! This is because for 'object.property', property need not be declared explicitly.
 
-27. 
+27: 
 ```
 var self = this;
 var add = (function(a,b){
@@ -590,7 +573,7 @@ B
 B
 
 
-28.
+28:
 ```
 //var self = this;
 
@@ -619,7 +602,7 @@ hello
 Inserter - Classroom - Example
 ```
 
-29. What is a “closure” in JavaScript? Provide an example.
+29: What is a “closure” in JavaScript? Provide an example.
 
 Answer: A closure is an inner function that has access to the variables in the outer (enclosing) function’s scope chain. The closure has access to variables in three scopes; specifically: (1) variable in its own scope, (2) variables in the enclosing function’s scope, and (3) global variables.
 
@@ -640,28 +623,10 @@ foo(2);
 (Doubt)[http://stackoverflow.com/questions/111102/how-do-javascript-closures-work]
 
 
-30. (Doubt-JavaScript closures vs. anonymous functions)[http://stackoverflow.com/questions/12930272/javascript-closures-vs-anonymous-functions]
+30: (Doubt-JavaScript closures vs. anonymous functions)[http://stackoverflow.com/questions/12930272/javascript-closures-vs-anonymous-functions]
 
-31. (Avoiding pitfalls with closures)[https://developers.google.com/speed/articles/optimizing-javascript]
+31: (Avoiding pitfalls with closures)[https://developers.google.com/speed/articles/optimizing-javascript]
 
-Pending:  
-* New scope only when a new function is encountered
-* Scope isolation
-* closures - how to avaoid them
-* Context of 'this' changes if you instantiate a new object or if you call a function owned by another object
-* Callback - Global context
-* activation records - memory leak - blocking code
-* JS - asynchronous yet single thread
-* 2 pass - read time & execution time
 
-***
-
-Sources:
-
-(MSDN)[http://msdn.microsoft.com/en-us/library/ie/67defydd(v=vs.94).aspx]  
-(Blog)[http://hengrui-li.blogspot.in/search/label/javascript]
-(JS)[http://www.thatjsdude.com/interview/js2.html#this]  
-(MDN)[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_Objects]  
-(Stack Overflow)[http://stackoverflow.com/questions/17525450/object-vs-class-vs-function]
-(All about JS Scope)[http://toddmotto.com/everything-you-wanted-to-know-about-javascript-scope/]
-(Closure)[http://javascriptissexy.com/understand-javascript-closures-with-ease/]
+#### Sources:  
+(MDN)[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide]
