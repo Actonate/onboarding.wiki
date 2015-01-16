@@ -702,22 +702,22 @@ foo(2);
 
 30: (Doubt-JavaScript closures vs. anonymous functions)[http://stackoverflow.com/questions/12930272/javascript-closures-vs-anonymous-functions]
 
-31: a=b=c=10 results in memory leak.
+31: var a=b=c=10 results in memory leak.
 ```
 (function test(){
-	a=b=c=10;
-	z=20;
+	var a=b=c=10;
+	var z=20;
 	console.log(a);
 	console.log(b);
 	console.log(c);
  }
 )();
+console.log(z);
 console.log(a);
 console.log(b);
 console.log(c);
-console.log(z);
 ```
-Doubt
+**Answer:** The statement var a=b=c=10 is treated as var a = this.b = this.c = 10. b and c now become global variables and they result in memory leak.??? 
 
 32: Determine the output of the following two programs:  
 PART A  
