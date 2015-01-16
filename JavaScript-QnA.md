@@ -128,7 +128,7 @@ Nevertheless, the bracket notation has an added advantage.
 1) When the property names are dynamically determined (when the exact names are not known until runtime).  
 2) When using a for..in loop to go through all the properties of an object.
 
-8. What will be the output of the following code snippets:
+8: What will be the output of the following code snippets:
 ```
 var x = {}; //x is now an object  
 console.log(typeof x);  
