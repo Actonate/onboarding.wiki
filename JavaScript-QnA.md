@@ -777,3 +777,7 @@ Reference:[Stackoverflow](http://stackoverflow.com/questions/359494/does-it-matt
 [Closure I](http://javascriptissexy.com/understand-javascript-closures-with-ease/)
 [Closure II](http://james.padolsey.com/javascript/closures-in-javascript/)
 [Closure III](http://www.javascriptkata.com/2007/04/11/a-common-problem-with-the-powerful-javascript-closures/)
+
+Additional good reads:
+[JS common mistakes](http://corporate.tuenti.com/en/dev/blog/top-13-javascript-mistakes)
+[JS Equality & Identity](http://rayfd.me/2007/03/18/really-understanding-javascripts-equality-and-identity/)
