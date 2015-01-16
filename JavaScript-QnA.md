@@ -509,11 +509,13 @@ var myFunction = function () {
 };
 ```
 
->**Answer:** All _**scopes in JavaScript**_ are created with Function Scope only, they aren't created by for or while loops or expression statements like if or switch. New functions = new scope - that's the rule.
+**Answer:**
+>All _**scopes in JavaScript**_ are created with Function Scope only, they aren't created by for or while loops or expression statements like if or switch. New functions = new scope - that's the rule.
 
 24: Differentiate **scope and context** in JS.
 
->**Answer:** Every function invocation has both a scope and a context associated with it. Fundamentally, scope is function-based while context is object-based.
+**Answer:**  
+>Every function invocation has both a scope and a context associated with it. Fundamentally, scope is function-based while context is object-based.
 
 >A **context** of a function is the value of this for that function -- i.e. the object the function is called as a method of.
 
@@ -592,15 +594,90 @@ undefined
 **Note:** If the comments are included in the code, the result would be:  
 11  
 hello  
->**Rule of thumb:** The _**context of 'this' changes**_ if you instantiate a new object or if you call a function owned by another object. But in case of a callback, this is a 'global' context. Following example will illustrate context change for a callback function:
+>**Rule of thumb:** The _**context of 'this' changes**_ if you instantiate a new object or if you call a function owned by another object. But in case of a callback, this is a 'global' context. 
 
+29: What will be the output of the following program:
 ```
-Inserter - Classroom - Example
+this.name = "Shoaib!";
+
+var Inserter = function(){
+	this.test = "hello!";
+	this.insertAsync = function(arr, value, callback){
+		// arr.push(value);
+		// callback(arr);
+		setTimeout(function(){
+			arr.push(value);
+			callback(arr);
+		}, 1);
+		return true;
+	}
+	this.insertSync = function(arr, value){
+		arr.push(value);
+		return arr;
+	}
+}
+
+var Classroom = function(){
+	var students = []; //Private
+	this.count = 0; //Public member for student count
+	var self = this;
+	var inserter = new Inserter();
+	this.newStudent = function(cb){
+		var student = {name: "ABC"};
+		//Adding normally with the sync function, everything works fine!
+		//students = inserter.insertSync(students, student);
+		//this.count++;
+		//console.log(students);
+		var status = inserter.insertAsync(students, student, function(result){
+			console.log("step 1")			
+			students = result;
+			// console.log(this.name);
+			// console.log(this.test);
+			// console.log(this.count);
+			console.log(students);
+			self.count++;
+			cb();
+		});
+		console.log("step 2")
+		//console.log(status);
+		var flag = false;
+		for(var i=1;i>=0;i++){
+			if(i==10) { break; }
+			console.log("iterating..." + i);
+		}
+		return true;
+	}
+}
+
+//make the calls
+var newClass = new Classroom();
+newClass.newStudent(function(){
+	console.log("The correct count - " + newClass.count);
+});
+console.log("The count - " + newClass.count);
 ```
 
-29: What is a **“closure” in JavaScript**? Provide an example.
+**Answer:**  
+step 2  
+iterating...1  
+iterating...2  
+iterating...3  
+iterating...4  
+iterating...5  
+iterating...6  
+iterating...7  
+iterating...8  
+iterating...9  
+The count - 0  
+step 1  
+[ { name: 'ABC' } ]  
+The correct count - 1
+Doubt: how did we confirm global context??
 
->Answer: A closure is an inner function that has access to the variables in the outer (enclosing) function’s scope chain. The closure has access to variables in three scopes; specifically: (1) variable in its own scope, (2) variables in the enclosing function’s scope, and (3) global variables.
+30: What is a **“closure” in JavaScript**? Provide an example.
+
+**Answer:**  
+>A closure is an inner function that has access to the variables in the outer (enclosing) function’s scope chain. The closure has access to variables in three scopes; specifically: (1) variable in its own scope, (2) variables in the enclosing function’s scope, and (3) global variables.
 
 >Here is a simple example:
 ```
@@ -613,15 +690,73 @@ function foo(x) {
 }
 foo(2);
 ```
-
-(Doubt)[http://stackoverflow.com/questions/111102/how-do-javascript-closures-work]
-  
-
-31: (Avoiding pitfalls with closures)[https://developers.google.com/speed/articles/optimizing-javascript]
-  
+(Doubt)[http://stackoverflow.com/questions/111102/how-do-javascript-closures-work]  
 
 30: (Doubt-JavaScript closures vs. anonymous functions)[http://stackoverflow.com/questions/12930272/javascript-closures-vs-anonymous-functions]
 
+31: a=b=c=10 results in memory leak.
+```
+(function test(){
+	a=b=c=10;
+	z=20;
+	console.log(a);
+	console.log(b);
+	console.log(c);
+ }
+)();
+console.log(a);
+console.log(b);
+console.log(c);
+console.log(z);
+```
+Doubt
+
+32: Determine the output of the following two programs:  
+PART A  
+```
+var a= 10;
+function test(){
+	console.log(a);
+	var a = 20;
+}
+test();
+```
+
+PART B:  
+```
+var a= 10;
+function test(){
+	console.log(a);
+}
+test();
+```
+
+**Answer:**  
+Part A: undefined
+Part B: 10
+**Reason:**  
+>There's read-time and run-time in JS.
+
+>Read-time is when the engine reads all of the code and evaluates everything at the global scope. >Usually this sets up hooks on events that will trigger code execution.
+
+>Run-time is everything else.
+
+>In the above example, part A, var a is declared in test() scope at read time, but is not assigned any value until it is logged. Hence the output is undefined. Remember that the closest(or latest immediate) scope is always used in case of a name conflict. Part B is pretty straightforward, var a is in global scope and has value 10.
+
+33: Check if the statement results in true or false:  
+a. "abc" == new String("abc")
+b. "abc" === new String("abc")
+
+**Answer:**  
+a. true  
+b. false  
+**Reason:**  
+>The identity (===) operator behaves identically to the equality (==) operator except no type conversion is done, and the types must be the same to be considered equal.
+
+>The == operator will compare for equality after doing any necessary type conversions. The === operator will not do the conversion, so if two values are not the same type === will simply return false. It's this case where === will be faster, and may return a different result than ==. In all other cases performance will be the same.
+
+>Here the == operator is checking the values of the two objects and returning true, but the === is seeing that they're not the same type and returning false. Which one is correct? That really depends on what you're trying to compare. It is better to bypass the question entirely and just don't use the String constructor to create string objects.   
+Reference:[Stackoverflow](http://stackoverflow.com/questions/359494/does-it-matter-which-equals-operator-vs-i-use-in-javascript-comparisons)
 
 #### Sources:  
 [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)  
@@ -631,4 +766,6 @@ foo(2);
 [MDN objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_Objects)  
 [Stack Overflow](http://stackoverflow.com/questions/17525450/object-vs-class-vs-function)  
 [All about JS Scope](http://toddmotto.com/everything-you-wanted-to-know-about-javascript-scope/)  
-[Closure](http://javascriptissexy.com/understand-javascript-closures-with-ease/)
+[Closure I](http://javascriptissexy.com/understand-javascript-closures-with-ease/)
+[Closure II](http://james.padolsey.com/javascript/closures-in-javascript/)
+[Closure III](http://www.javascriptkata.com/2007/04/11/a-common-problem-with-the-powerful-javascript-closures/)
