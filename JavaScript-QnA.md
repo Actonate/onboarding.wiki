@@ -15,7 +15,7 @@ console.log(muchTooOld);
 ```
 **Answer:** 0  
 **Reason:** The null value behaves like the number 0, while undefined behaves like the special value NaN (Not a Number). If you compare a null value and an undefined value, they are equal. When you want to declare a variable and initialize it, but do not want to give it any particular value, assign it the value null.
-
+  
 2: What will be the output of the following code:
 ```
 var currentCount;  
@@ -24,7 +24,7 @@ console.log(finalCount);
 ```  
 **Answer:** NaN  
 **Reason:** If you declare a variable without assigning a value to it, it has the value undefined. finalCount has the value NaN because currentCount is undefined.
-
+  
 3: What will be the output of the following code:  
 ```
 var x = 2000;  
@@ -35,20 +35,20 @@ console.log(x);
 **Answer:** 2000Hello  
 **Reason:** In JavaScript, you can perform operations on values of different types without causing an exception. The JavaScript interpreter implicitly converts, or coerces, one of the data types to that of the other, then performs the operation. The rules for coercion are the following:
 
-If you add a number and a string, the number is coerced to a string.  
+>If you add a number and a string, the number is coerced to a string.  
 If you add a Boolean and a string, the Boolean is coerced to a string.  
 If you add a number and a Boolean, the Boolean is coerced to a number.
-
+  
 4: What is 2+true?
 
 **Answer:** 3  
 **Reason:** The plus operator between a number and a boolean or two boolean will convert boolean to number. Hence, true converts to 1 and you get result of 2+1
-
+  
 5: What is '6'+9?
 
 **Answer:** 3  
 **Reason:** 69. If one of the operands of the plus (+) operator is string it will convert other number or boolean to string and perform a concatenation. For the same reason, "2"+true will return "2true"
-
+  
 6: What is the value of 4+3+2+"1"?
 
 **Answer:** 91  
@@ -230,7 +230,7 @@ console.log(typeof f);
 Error  
 undefined  
 function  
-**Reason:** This is a _**named function expression**_. 'g' is the function name. The important part is this name can be used by the code inside the function(g()) to refer to the function itself, but the code outside the function cannot see it at all.
+>**Reason:** This is a _**named function expression**_. 'g' is the function name. The important part is this name can be used by the code inside the function(g()) to refer to the function itself, but the code outside the function cannot see it at all.
 
 10: What will be the output of the following code snippets:
 ```
@@ -262,7 +262,7 @@ C. "function"
 D. "undefined"
 
 **Answer:** B  
-**Reason:** _**immediate function**_. f === 2.
+>**Reason:** _**immediate function**_. f === 2.
 
 12: What will be the output of the following code snippets:
 ```
@@ -309,7 +309,7 @@ A. true
 B. false
 
 **Answer:** B  
-**Reason:** Simply remember in javascript, everything is a _**singleton**_.
+>**Reason:** Simply remember in javascript, everything is a _**singleton**_.
 
 15: What will be logged?  
 ```
@@ -321,7 +321,7 @@ for(var i = 0; i < 10; i++) {
 ```  
 
 **Answer:** The above will not output the numbers 0 through 9, but will simply print the number 10 ten times.  
-**Reason:** The console log is inside the _**anonymous function**_ of setTimeout and setTimeout is executed when current call stack is over. So, the loop finishes and before setTimeout get the chance to execute. However, anonymous functions keep a reference to i by creating a _**closure**_. Since, the loop is already finished, the value i has been set to 10. When setTimeout use the value of i by reference, it gets the value of i as 10. Hence, you see 10 ten times.
+>**Reason:** The console log is inside the _**anonymous function**_ of setTimeout and setTimeout is executed when current call stack is over. So, the loop finishes and before setTimeout get the chance to execute. However, anonymous functions keep a reference to i by creating a _**closure**_. Since, the loop is already finished, the value i has been set to 10. When setTimeout use the value of i by reference, it gets the value of i as 10. Hence, you see 10 ten times.
 
 16: What will be logged?  
 ```
@@ -329,7 +329,7 @@ var str = "hello hello world";
 console.log(str.replace("hello","hi"));
 ```
 **Answer:** hi hello world  
-**Reason:** By default, only the first occurance is replaced by replace(). solution is console.log(str.replace(/hello/g,"hi")); here 'g' stands for global. Similarly 'i' for ignore case and 'm' for match over multiple lines. Refer [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) for more info on _**Regular Epressions**_.
+>**Reason:** By default, only the first occurance is replaced by replace(). solution is console.log(str.replace(/hello/g,"hi")); here 'g' stands for global. Similarly 'i' for ignore case and 'm' for match over multiple lines. Refer [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) for more info on _**Regular Epressions**_.
 
 17: What will be logged?  
 ```
@@ -369,11 +369,11 @@ console.log(b.start());
 
 **Answer:** hello world!  
             160  
-**NOTE:** This illustrates the use of _**anonymous class definition**_. start2 is a private of this anonymous class and hence cannot be accessed outside the class definition.
+>**NOTE:** This illustrates the use of _**anonymous class definition**_. start2 is a private of this anonymous class and hence cannot be accessed outside the class definition.
 
-"this" keyword exposes public members of a class. It is context specific, i.e. it cannot be assigned a value and that it changes as per the context. Best practice is to store the main parent context in some variable like 'self'.
+>"this" keyword exposes public members of a class. It is context specific, i.e. it cannot be assigned a value and that it changes as per the context. Best practice is to store the main parent context in some variable like 'self'.
 
-Public functions retains the context, i.e. this.start() will not change the context for this, whereas var start2 = function(){..} will create a new context.
+>Public functions retains the context, i.e. this.start() will not change the context for this, whereas var start2 = function(){..} will create a new context.
 
 19: What will be logged?
 ```
@@ -424,46 +424,42 @@ var instanceOfAdd2 = add(15, 20);
 35  
 35
 
-**NOTE:** This is because of the _**anonymous object**_. Every time this anonymous function is invoked, it overwrites the previous instance. Solution to this will be a named functions as follows:
-```
+>**NOTE:** This is because of the _**anonymous object**_. Every time this anonymous function is invoked, it overwrites the previous instance. Solution to this will be a named functions as follows:
+
+>```
 function adder(a, b){  
 	if(a !== undefined && b !== undefined){  
 		this.sum = a+b;	 
 	}  
-
 	return this;  
 }
-
 var instanceOfAdd = new adder(10, 15);  
 var instanceOfAdd2 = new adder(15, 20);  
-
 //instanceOfAdd.sum = 50;  
 console.log(instanceOfAdd.sum);  
 console.log(instanceOfAdd2.sum);
 ```
-Notice the comment, sum being a public variable can be manipulated wrongly. Hence avoid exposing critical variables.
 
-Above solution is same as:
-```
+>Notice the comment, sum being a public variable can be manipulated wrongly. Hence avoid exposing critical variables. Above solution is same as:
+
+>```
 var add = function(a, b){  
 	if(a !== undefined && b !== undefined){  
 		this.sum = a+b;	 
 	}  
 }
-
 var instanceOfAdd = new add(10, 15);  
 var instanceOfAdd2 = new add(15, 20);  
-
 console.log(instanceOfAdd.sum);  
 console.log(instanceOfAdd2.sum);  
 ```
 
 21: How does **classes differ from functions** in JS?  
-**Answer:** It's important to note that there are no classes in JavaScript. Functions can be used to somewhat simulate classes. Only difference from an implementation point of view is, classes do not return anything, unless they are anonymous(which make it an internal member function and not a class).
+>**Answer:** It's important to note that there are no classes in JavaScript. Functions can be used to somewhat simulate classes. Only difference from an implementation point of view is, classes do not return anything, unless they are anonymous(which make it an internal member function and not a class).
 
-Classes are really used for encapsulating logical functions and properties into one type / entity and you can 'new' it up using constructor syntax. So if you define a 'Customer' class, you can instantiate it multiple times and each instance / object can have different values. They can even share the values if you define class level value using prototype.
+>Classes are really used for encapsulating logical functions and properties into one type / entity and you can 'new' it up using constructor syntax. So if you define a 'Customer' class, you can instantiate it multiple times and each instance / object can have different values. They can even share the values if you define class level value using prototype.
 
-Since JS doesn't support class construct at the moment, functions can really act as individual method as well as container for other functions or types.
+>Since JS doesn't support class construct at the moment, functions can really act as individual method as well as container for other functions or types.
 
 
 22: What will be the output of the following program:
@@ -499,7 +495,7 @@ console.log(adder.sum);
 adder.incrementSum();
 ```
 
-**Answer:** There would be an error with message: Object has no method 'test'  
+>**Answer:** There would be an error with message: Object has no method 'test'  
 This is because ___**prototype functions cannot access private members of the class**___. If it was allowed, it would break the original class in any possible ways!
 
 23: Does the below program depict correct scope creation? (True/False)
@@ -513,15 +509,15 @@ var myFunction = function () {
 };
 ```
 
-**Answer:** All _**scopes in JavaScript**_ are created with Function Scope only, they aren't created by for or while loops or expression statements like if or switch. New functions = new scope - that's the rule.
+>**Answer:** All _**scopes in JavaScript**_ are created with Function Scope only, they aren't created by for or while loops or expression statements like if or switch. New functions = new scope - that's the rule.
 
 24: Differentiate **scope and context** in JS.
 
-**Answer:** Every function invocation has both a scope and a context associated with it. Fundamentally, scope is function-based while context is object-based.
+>**Answer:** Every function invocation has both a scope and a context associated with it. Fundamentally, scope is function-based while context is object-based.
 
-A **context** of a function is the value of this for that function -- i.e. the object the function is called as a method of.
+>A **context** of a function is the value of this for that function -- i.e. the object the function is called as a method of.
 
-**Scope** on the other hand defines the way JavaScript resolves a variable at run time. There is only two scopes in JavaScript -- global and function scope.
+>**Scope** on the other hand defines the way JavaScript resolves a variable at run time. There is only two scopes in JavaScript -- global and function scope.
 
 **Determine the output of the following programs:**
 
@@ -596,7 +592,7 @@ undefined
 **Note:** If the comments are included in the code, the result would be:  
 11  
 hello  
-**Rule of thumb:** The _**context of 'this' changes**_ if you instantiate a new object or if you call a function owned by another object. But in case of a callback, this is a 'global' context. Following example will illustrate context change for a callback function:
+>**Rule of thumb:** The _**context of 'this' changes**_ if you instantiate a new object or if you call a function owned by another object. But in case of a callback, this is a 'global' context. Following example will illustrate context change for a callback function:
 
 ```
 Inserter - Classroom - Example
@@ -604,28 +600,27 @@ Inserter - Classroom - Example
 
 29: What is a **“closure” in JavaScript**? Provide an example.
 
-Answer: A closure is an inner function that has access to the variables in the outer (enclosing) function’s scope chain. The closure has access to variables in three scopes; specifically: (1) variable in its own scope, (2) variables in the enclosing function’s scope, and (3) global variables.
+>Answer: A closure is an inner function that has access to the variables in the outer (enclosing) function’s scope chain. The closure has access to variables in three scopes; specifically: (1) variable in its own scope, (2) variables in the enclosing function’s scope, and (3) global variables.
 
-Here is a simple example:
+>Here is a simple example:
 ```
 function foo(x) {
   var tmp = 3;
-
   function bar(y) {
     alert(x + y + (++tmp)); // will alert 16
   }
-
   bar(10);
 }
-
 foo(2);
 ```
+
 (Doubt)[http://stackoverflow.com/questions/111102/how-do-javascript-closures-work]
-
-
-30: (Doubt-JavaScript closures vs. anonymous functions)[http://stackoverflow.com/questions/12930272/javascript-closures-vs-anonymous-functions]
+  
 
 31: (Avoiding pitfalls with closures)[https://developers.google.com/speed/articles/optimizing-javascript]
+  
+
+30: (Doubt-JavaScript closures vs. anonymous functions)[http://stackoverflow.com/questions/12930272/javascript-closures-vs-anonymous-functions]
 
 
 #### Sources:  
