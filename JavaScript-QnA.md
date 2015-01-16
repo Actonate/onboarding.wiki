@@ -33,7 +33,8 @@ x = x + y;
 console.log(x);
 ```  
 **Answer:** 2000Hello  
-**Reason:** In JavaScript, you can perform operations on values of different types without causing an exception. The JavaScript interpreter implicitly converts, or coerces, one of the data types to that of the other, then performs the operation. The rules for coercion are the following:
+**Reason:**  
+>In JavaScript, you can perform operations on values of different types without causing an exception. The JavaScript interpreter implicitly converts, or coerces, one of the data types to that of the other, then performs the operation. The rules for coercion are the following:
 
 >If you add a number and a string, the number is coerced to a string.  
 If you add a Boolean and a string, the Boolean is coerced to a string.  
@@ -230,7 +231,8 @@ console.log(typeof f);
 Error  
 undefined  
 function  
->**Reason:** This is a _**named function expression**_. 'g' is the function name. The important part is this name can be used by the code inside the function(g()) to refer to the function itself, but the code outside the function cannot see it at all.
+**Reason:**  
+>This is a _**named function expression**_. 'g' is the function name. The important part is this name can be used by the code inside the function(g()) to refer to the function itself, but the code outside the function cannot see it at all.
 
 10: What will be the output of the following code snippets:
 ```
@@ -321,7 +323,8 @@ for(var i = 0; i < 10; i++) {
 ```  
 
 **Answer:** The above will not output the numbers 0 through 9, but will simply print the number 10 ten times.  
->**Reason:** The console log is inside the _**anonymous function**_ of setTimeout and setTimeout is executed when current call stack is over. So, the loop finishes and before setTimeout get the chance to execute. However, anonymous functions keep a reference to i by creating a _**closure**_. Since, the loop is already finished, the value i has been set to 10. When setTimeout use the value of i by reference, it gets the value of i as 10. Hence, you see 10 ten times.
+**Reason:**  
+>The console log is inside the _**anonymous function**_ of setTimeout and setTimeout is executed when current call stack is over. So, the loop finishes and before setTimeout get the chance to execute. However, anonymous functions keep a reference to i by creating a _**closure**_. Since, the loop is already finished, the value i has been set to 10. When setTimeout use the value of i by reference, it gets the value of i as 10. Hence, you see 10 ten times.
 
 16: What will be logged?  
 ```
@@ -329,7 +332,8 @@ var str = "hello hello world";
 console.log(str.replace("hello","hi"));
 ```
 **Answer:** hi hello world  
->**Reason:** By default, only the first occurance is replaced by replace(). solution is console.log(str.replace(/hello/g,"hi")); here 'g' stands for global. Similarly 'i' for ignore case and 'm' for match over multiple lines. Refer [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) for more info on _**Regular Epressions**_.
+**Reason:**  
+>By default, only the first occurance is replaced by replace(). Solution is console.log(str.replace(/hello/g,"hi")); here 'g' stands for global. Similarly 'i' for ignore case and 'm' for match over multiple lines. Refer [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp) for more info on _**Regular Epressions**_.
 
 17: What will be logged?  
 ```
@@ -369,7 +373,8 @@ console.log(b.start());
 
 **Answer:** hello world!  
             160  
->**NOTE:** This illustrates the use of _**anonymous class definition**_. start2 is a private of this anonymous class and hence cannot be accessed outside the class definition.
+**NOTE:**  
+>This illustrates the use of _**anonymous class definition**_. start2 is a private of this anonymous class and hence cannot be accessed outside the class definition.
 
 >"this" keyword exposes public members of a class. It is context specific, i.e. it cannot be assigned a value and that it changes as per the context. Best practice is to store the main parent context in some variable like 'self'.
 
@@ -422,9 +427,9 @@ var instanceOfAdd2 = add(15, 20);
 
 **Answer:**  
 35  
-35
-
->**NOTE:** This is because of the _**anonymous object**_. Every time this anonymous function is invoked, it overwrites the previous instance. Solution to this will be a named functions as follows:
+35  
+**NOTE:**  
+>This is because of the _**anonymous object**_. Every time this anonymous function is invoked, it overwrites the previous instance. Solution to this will be a named functions as follows:
 
 >```
 function adder(a, b){  
@@ -495,7 +500,8 @@ console.log(adder.sum);
 adder.incrementSum();
 ```
 
->**Answer:** There would be an error with message: Object has no method 'test'  
+**Answer:**  
+>There would be an error with message: Object has no method 'test'  
 This is because ___**prototype functions cannot access private members of the class**___. If it was allowed, it would break the original class in any possible ways!
 
 23: Does the below program depict correct scope creation? (True/False)
@@ -509,7 +515,7 @@ var myFunction = function () {
 };
 ```
 
-**Answer:**
+**Answer:**  
 >All _**scopes in JavaScript**_ are created with Function Scope only, they aren't created by for or while loops or expression statements like if or switch. New functions = new scope - that's the rule.
 
 24: Differentiate **scope and context** in JS.
@@ -591,9 +597,11 @@ console.log(this.a);
 **Answer:**  
 11   
 undefined  
-**Note:** If the comments are included in the code, the result would be:  
+**Note:**  
+If the comments are included in the code, the result would be:  
 11  
 hello  
+
 >**Rule of thumb:** The _**context of 'this' changes**_ if you instantiate a new object or if you call a function owned by another object. But in case of a callback, this is a 'global' context. 
 
 29: What will be the output of the following program:
