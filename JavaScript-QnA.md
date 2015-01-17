@@ -117,8 +117,7 @@ console.log(b[0])//big problem! we get 'undefined'!!!
 
 >What if we do var b = new Array(3.14)? Well, you will simply get "RangeError: invalid array length"
 
->**To Summerize:**
-There are two ways to access an object's property:  
+>Also note, there are two ways to access an object's property:  
 1. Using dot(.) notation. Example: obj.property  
 2. Bracket([]) notation. Example: obj[property]  
 
@@ -399,16 +398,16 @@ for(var property in car){
 ```
 
 **Answer:**  
-speed
-160
+speed  
+160  
 undefined
 
-name
-Hyundai
+name  
+Hyundai  
 undefined
 
-start
-[Function]
+start  
+[Function]  
 undefined
 
 20: What will be logged?
@@ -741,7 +740,7 @@ test();
 
 **Answer:**  
 Part A: undefined
-Part B: 10
+Part B: 10  
 **Reason:**  
 >There's read-time and run-time in JS.
 
