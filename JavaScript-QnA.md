@@ -716,7 +716,7 @@ console.log(a);
 console.log(b);
 console.log(c);
 ```
-**Answer:** The statement var a=b=c=10 is treated as var a = this.b = this.c = 10. b and c now become global variables and they result in memory leak.??? 
+**Answer:** The statement var a=b=c=10 is treated as var this.a = this.b = this.c = 10. a, b and c now become global variables and they result in memory leak.  
 
 32: Determine the output of the following two programs:  
 PART A  
@@ -742,7 +742,7 @@ test();
 Part A: undefined  
 Part B: 10  
 **Reason:**  
->There's read-time and run-time in JS.
+>There's **read-time and run-time** in JS.
 
 >Read-time is when the engine reads all of the code and evaluates everything at the global scope. >Usually this sets up hooks on events that will trigger code execution.
 
