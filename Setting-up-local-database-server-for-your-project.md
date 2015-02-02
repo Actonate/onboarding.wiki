@@ -1,4 +1,6 @@
-Setting up local database (http://192.168.1.229/phpmyadmin) for your project:
+Setting up local database  
+(http://192.168.1.229/phpmyadmin - for alpha users  
+ http://192.168.0.250/phpmyadmin - for beta users) for your project:
 
 1. Create a database on the local server.  
 
