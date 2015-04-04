@@ -47,8 +47,8 @@ If you add a number and a Boolean, the Boolean is coerced to a number.
   
 5: What is '6'+9?
 
-**Answer:** 3  
-**Reason:** 69. If one of the operands of the plus (+) operator is string it will convert other number or boolean to string and perform a concatenation. For the same reason, "2"+true will return "2true"
+**Answer:** 69  
+**Reason:** If one of the operands of the plus (+) operator is string it will convert other number or boolean to string and perform a concatenation. For the same reason, "2"+true will return "2true"
   
 6: What is the value of 4+3+2+"1"?
 
